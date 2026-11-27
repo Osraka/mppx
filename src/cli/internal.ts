@@ -1,5 +1,6 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 import * as Challenge from '../Challenge.js'
 import * as AcceptPayment from '../internal/AcceptPayment.js'
@@ -122,7 +123,7 @@ export async function loadConfig(
 ): Promise<{ config: Config; path: string } | undefined> {
   const configPath = resolveConfigPath(configFile)
   if (!configPath) return undefined
-  const mod = await import(configPath)
+  const mod = await import(pathToFileURL(configPath).href)
   return { config: (mod.default ?? mod) as Config, path: configPath }
 }
 
